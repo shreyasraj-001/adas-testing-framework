@@ -1,16 +1,18 @@
-# ADAS Automation Testing Framework
+# Automation Testing Framework
 
 A production-grade **Advanced Driver Assistance Systems (ADAS)** automation testing framework built in Python. Validates Lane Departure Warning (LDW) and Forward Collision Warning (FCW) features using synthetic test data, simulated sensors, and CAN communication.
 
 ## 🎯 Features Validated
 
 ### Lane Departure Warning (LDW)
+
 - Detects lane departures (left/right) when offset exceeds threshold
 - Requires minimum speed (60 km/h) for activation
 - Configurable lane offset threshold (default: 0.5m)
 - Sub-100ms decision time
 
 ### Forward Collision Warning (FCW)
+
 - Warns when forward object distance is below safe threshold
 - Time-To-Collision (TTC) calculation
 - Requires minimum speed (30 km/h) for activation
@@ -49,6 +51,7 @@ adas_automation_framework/
 ## 🚀 Quick Start
 
 ### Setup
+
 ```bash
 # Clone and setup
 cd adas_automation_framework
@@ -64,16 +67,19 @@ pip install pytest pytest-html numpy
 ```
 
 ### Generate Test Scenarios
+
 ```bash
 python -m src.utils.dataset_generator
 ```
 
 ### Run All Tests
+
 ```bash
 pytest tests/ --html=reports/report.html --self-contained-html -v
 ```
 
 ### Run Specific Tests
+
 ```bash
 # LDW tests only
 pytest tests/ldw/ -v
@@ -128,27 +134,30 @@ Edit `config/adas_config.json` to customize thresholds:
 
 The framework generates 5 categories of test scenarios:
 
-| Category | % | Description |
-|----------|---|-------------|
-| Normal | 60% | Safe driving (no warnings) |
-| LDW Trigger | 15% | Lane departure events |
-| FCW Trigger | 15% | Forward collision events |
-| Boundary | 5% | Exact threshold values |
-| Edge Cases | 5% | Combined triggers, anomalies |
+| Category    | %   | Description                  |
+| ----------- | --- | ---------------------------- |
+| Normal      | 60% | Safe driving (no warnings)   |
+| LDW Trigger | 15% | Lane departure events        |
+| FCW Trigger | 15% | Forward collision events     |
+| Boundary    | 5%  | Exact threshold values       |
+| Edge Cases  | 5%  | Combined triggers, anomalies |
 
 ## 🔬 Testing Strategy
 
 ### Functional Tests
+
 - Validate ADAS logic under normal and trigger conditions
 - Verify correct activation/deactivation behavior
 - Test sensor fusion and decision making
 
 ### Boundary Tests
+
 - Exact threshold values (speed, offset, distance)
 - Just above/below thresholds
 - Zero value handling
 
 ### Integration Tests
+
 - End-to-end pipeline validation
 - Scenario → Sensor → ADAS → CAN → Decode flow
 - Timing constraint verification
@@ -156,6 +165,7 @@ The framework generates 5 categories of test scenarios:
 ## 📈 Test Report
 
 After running tests, view the HTML report:
+
 - **Location**: `reports/report.html`
 - **Contents**: Test results, execution times, pass/fail summary
 
@@ -169,6 +179,7 @@ After running tests, view the HTML report:
 ## 📚 Key Concepts
 
 ### Data Flow
+
 1. **Config Loading** → Thresholds and parameters
 2. **Scenario Generation** → Synthetic test data
 3. **Sensor Simulation** → Camera/radar readings with noise
@@ -177,22 +188,20 @@ After running tests, view the HTML report:
 6. **Validation** → Test assertions and logging
 
 ### Sensor Fusion
+
 Combines camera (lane detection) and radar (object distance) data:
+
 - Adds configurable sensor noise (±5%)
 - Simulates sensor failures
 - Provides vehicle state for ADAS evaluation
 
 ### CAN Simulation
+
 Simulates automotive CAN bus communication:
+
 - Message encoding (status → binary)
 - Transmission with configurable delays
 - Message loss/corruption simulation
 - Decoding and validation
 
-## 📝 License
-
-MIT License - Free for educational and commercial use.
-
 ---
-
-Built following automotive testing best practices for HARMAN, Bosch, and Continental-style ADAS validation.
