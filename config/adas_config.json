@@ -1,0 +1,26 @@
+{
+    "features": {
+        "ldw": {
+            "enabled": true,
+            "min_speed_kmph": 60,
+            "lane_offset_threshold_m": 0.5,
+            "activation_delay_ms": 100
+        },
+        "fcw": {
+            "enabled": true,
+            "min_speed_kmph": 30,
+            "safe_distance_m": 50,
+            "reaction_time_ms": 200
+        }
+    },
+    "simulation": {
+        "sensor_noise_enabled": true,
+        "max_noise_percentage": 5,
+        "sensor_failure_rate": 0.02
+    },
+    "testing": {
+        "num_scenarios": 100,
+        "include_edge_cases": true,
+        "random_seed": 42
+    }
+}
